@@ -1,5 +1,5 @@
 fun main() {
-    val time = 7300
+    val time = 3600
 
     println("Иванов Евгений")
 
@@ -10,21 +10,20 @@ fun main() {
 
 fun agoToText(time: Int) = when (time) {
     in 0 .. 60 -> "был(а) только что"
-    in 61 .. 60 * 60 -> "был(а) ${formatMinute(time/60)} назад"
+    60 * 60 -> "был(а) 1 час назад"
+    in 61 .. 60 * 60 -> "был(а) ${time/60} ${formatMinute(time/60)} назад"
     in 60 * 60 + 1 .. 24 * 60 * 60 -> "был(а) ${time/60/60} ${formatHour(time/60/60)} назад"
     in 24 * 60 * 60 + 1 .. 24 * 60 * 60 * 2 -> "был(а) вчера"
     in 24 * 60 * 60 * 2 + 1 .. 24 * 60 * 60 * 3 -> "был(а) позавчера"
     else -> "был(а) давно"
 }
 
-fun formatMinute(time: Int): String = when (time) {
-    1, 21, 31, 41, 51 -> "минуту"
-    2, 3, 4, 22, 32, 42, 52 -> "минуты"
-    5, 25, 35, 45, 55 -> "минут"
-    in 6 .. 9 -> "минут"
-    in 11 .. 14 -> " инут"
-    in 0..59 -> "минут"
-    else -> "1 час"
+fun formatMinute(time: Int): String = when {
+    time in 11 .. 14 -> "минут"
+    time % 10 == 1 -> "минуту"
+    time % 10 in 2..4 -> "минуты"
+    time == 60 -> "минуты"
+    else -> "минут"
 }
 
 fun formatHour(time: Int): String = when (time) {
